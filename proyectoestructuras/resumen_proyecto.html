@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumen del Proyecto – Índice Invertido</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161d;
+    --bg3: #1a1e28;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8eaf0;
+    --muted: #7b8099;
+    --accent: #7c6dfa;
+    --accent2: #4ecdc4;
+    --accent3: #f7b731;
+    --accent4: #fc5c65;
+    --accent5: #45b649;
+    --code-bg: #0a0c10;
+    --serif: 'Sora', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.75;
+    padding: 0 0 80px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d0f14 0%, #1a1228 50%, #0d1420 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 48px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 600px 400px at 80% 50%, rgba(124,109,250,0.08), transparent);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(124,109,250,0.15);
+    border: 1px solid rgba(124,109,250,0.3);
+    color: #a99fff;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    max-width: 580px;
+    font-weight: 300;
+    font-size: 16px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hero-meta-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent2);
+  }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+
+  /* SECTION */
+  section { padding: 56px 0 0; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--accent2);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* CODE */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 20px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  .kw { color: #c792ea; }
+  .fn { color: #82aaff; }
+  .st { color: #c3e88d; }
+  .cm { color: #546e7a; font-style: italic; }
+  .nm { color: #f78c6c; }
+  .op { color: #89ddff; }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding: 8px 0;
+    margin: 20px 0;
+    flex-wrap: nowrap;
+  }
+  .flow-step {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .flow-step .step-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .flow-step .step-label { font-weight: 600; display: block; }
+  .flow-step .step-desc { color: var(--muted); font-size: 11px; display: block; margin-top: 2px; }
+  .flow-arrow {
+    color: var(--muted);
+    font-size: 18px;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .badge-purple { background: rgba(124,109,250,0.15); color: #a99fff; }
+  .badge-teal   { background: rgba(78,205,196,0.15);  color: #4ecdc4; }
+  .badge-amber  { background: rgba(247,183,49,0.15);  color: #f7b731; }
+  .badge-red    { background: rgba(252,92,101,0.15);  color: #fc5c65; }
+  .badge-green  { background: rgba(69,182,73,0.15);   color: #45b649; }
+
+  /* LINKED LIST VISUAL */
+  .ll-visual {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding: 16px 0;
+    margin: 16px 0;
+  }
+  .ll-node {
+    border: 1px solid rgba(124,109,250,0.4);
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    min-width: 110px;
+  }
+  .ll-node-top {
+    background: rgba(124,109,250,0.12);
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(124,109,250,0.2);
+    text-align: center;
+  }
+  .ll-node-data {
+    padding: 6px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between; gap: 8px;
+  }
+  .ll-node-data .field { color: var(--muted); }
+  .ll-node-data .val { color: var(--accent2); }
+  .ll-arrow {
+    padding: 0 12px;
+    color: var(--accent);
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .ll-null {
+    padding: 8px 14px;
+    border: 1px dashed rgba(255,255,255,0.15);
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* INDEX VISUAL */
+  .index-visual {
+    display: flex;
+    gap: 0;
+    align-items: flex-start;
+    overflow-x: auto;
+    margin: 20px 0;
+  }
+  .index-dict {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 160px;
+    flex-shrink: 0;
+  }
+  .index-dict-head {
+    background: rgba(247,183,49,0.12);
+    border-bottom: 1px solid rgba(247,183,49,0.2);
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent3);
+    font-weight: 600;
+  }
+  .index-dict-row {
+    display: flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .index-dict-row:hover { background: rgba(255,255,255,0.03); }
+  .index-dict-row .key {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent3);
+    flex: 1;
+  }
+  .index-dict-row .ptr {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .index-arrow-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 8px;
+    gap: 30px;
+    margin-top: 36px;
+  }
+  .index-arrow-col span {
+    color: var(--accent);
+    font-size: 18px;
+  }
+  .index-lists {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .mini-ll {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .mini-node {
+    background: rgba(124,109,250,0.1);
+    border: 1px solid rgba(124,109,250,0.3);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .mini-arr {
+    padding: 0 6px;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .mini-null {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px dashed rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 4px 8px;
+    flex-shrink: 0;
+  }
+
+  /* RUBRIC TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 20px 0;
+  }
+  th {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  td {
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+  .pts {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+  .check { color: var(--accent5); }
+  .warn  { color: var(--accent3); }
+
+  /* SEPARATOR */
+  .sep { border: none; border-top: 1px solid var(--border); margin: 56px 0 0; }
+
+  /* DIVIDER label */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 0;
+  }
+  .section-divider span { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--border);
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: rgba(78,205,196,0.06);
+    border: 1px solid rgba(78,205,196,0.2);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .highlight.amber {
+    background: rgba(247,183,49,0.06);
+    border-color: rgba(247,183,49,0.2);
+  }
+  .highlight.red {
+    background: rgba(252,92,101,0.06);
+    border-color: rgba(252,92,101,0.2);
+  }
+
+  /* STEP-BY-STEP */
+  .steps { counter-reset: step; margin: 20px 0; }
+  .step-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(124,109,250,0.2);
+    border: 1px solid rgba(124,109,250,0.4);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content h4 { font-size: 14px; margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 80px;
+    border-top: 1px solid var(--border);
+    padding: 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-tag">Estructuras de Datos · CIN311 / INF313 / ICI313 · Entrega I · 2026</div>
+    <h1>Sistema de Gestión de <span>Red Social</span> con Índice Invertido</h1>
+    <p>Documentación técnica completa del proyecto semestral. Explica qué se construyó, cómo funciona cada pieza y por qué se tomaron las decisiones de diseño.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="dot"></span>David Bombal</div>
+      <div class="hero-meta-item"><span class="dot"></span>Nicolás Rubio</div>
+      <div class="hero-meta-item"><span class="dot"></span>Rafaella Díaz Miranda</div>
+      <div class="hero-meta-item" style="margin-left:auto"><span style="color:var(--accent3)">Dataset:</span>&nbsp;Mental-Health-Twitter.csv</div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="container">
+  <section>
+    <div class="section-label">01 — Visión general</div>
+    <h2>¿Qué hace este sistema?</h2>
+    <p style="color:var(--muted); margin-bottom:24px">El sistema carga un dataset real de Twitter sobre salud mental, procesa cada publicación, elimina palabras irrelevantes y construye dos grandes estructuras de búsqueda llamadas <strong>índices invertidos</strong>. Con ellas, el programa puede responder en tiempo real a preguntas como "¿qué posts hablan de <code style="color:var(--accent2)">anxiety</code>?" o "¿quiénes son los contactos del usuario <code style="color:var(--accent2)">user_7</code>?".</p>
+
+    <div class="card-grid">
+      <div class="stat-card">
+        <span class="stat-number">19.881</span>
+        <span class="stat-label">posts cargados</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">72</span>
+        <span class="stat-label">usuarios distintos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" style="color:var(--accent)">22.013</span>
+        <span class="stat-label">términos indexados</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" style="color:var(--accent3)">Python</span>
+        <span class="stat-label">lenguaje · sin librerías externas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATASET -->
+  <div class="section-divider"><span>02 — Dataset</span></div>
+  <section>
+    <div class="section-label">02 — Dataset</div>
+    <h2>Datos de entrada</h2>
+    <p style="color:var(--muted); margin-bottom:20px">Se usa el archivo <code style="color:var(--accent2)">Mental-Health-Twitter.csv</code> descargado de Kaggle. Cada fila es un tweet con los siguientes campos:</p>
+
+    <div class="code-block">
+<span class="cm"># Encabezado del CSV</span>
+post_id  <span class="op">|</span> post_created        <span class="op">|</span> post_text                                    <span class="op">|</span> user_id      <span class="op">|</span> followers <span class="op">|</span> friends <span class="op">|</span> retweets
+<span class="nm">637894677</span> <span class="op">|</span> Sun Aug 30 07:48:37  <span class="op">|</span> I was diagnosed with #anxiety and #depression <span class="op">|</span> <span class="nm">1013187241</span>   <span class="op">|</span> <span class="nm">84</span>        <span class="op">|</span> <span class="nm">211</span>     <span class="op">|</span> <span class="nm">0</span>
+<span class="nm">637890384</span> <span class="op">|</span> Sun Aug 30 07:31:33  <span class="op">|</span> It's Sunday, I need a break...               <span class="op">|</span> <span class="nm">1013187241</span>   <span class="op">|</span> <span class="nm">84</span>        <span class="op">|</span> <span class="nm">211</span>     <span class="op">|</span> <span class="nm">1</span>
+    </div>
+
+    <div class="highlight amber">
+      <h4 style="margin-bottom:8px">⚠️ Dato importante sobre los "amigos" y "likes"</h4>
+      <p style="font-size:13px; color:var(--muted)">El dataset <strong>no tiene una lista explícita de amigos</strong> ni registra quién dio like a cada post. El campo <code>friends</code> solo guarda un número (cuántos amigos tiene ese usuario), no sus IDs. Por eso el sistema <strong>simula</strong> estas relaciones usando hashtags compartidos: si dos usuarios usaron el mismo hashtag, se consideran contactos. Si un usuario usó un hashtag que aparece en un post, se considera que le dio like a ese post.</p>
+    </div>
+
+    <div class="highlight">
+      <h4 style="margin-bottom:8px">Codificación de caracteres</h4>
+      <p style="font-size:13px; color:var(--muted)">El archivo se lee con <code>encoding="utf-8"</code>, ya que los textos de Twitter pueden contener emojis, comillas tipográficas, guiones largos y otros caracteres especiales propios de redes sociales. Sin esta especificación, Python lanzaría un error al encontrar esos caracteres.</p>
+    </div>
+  </section>
+
+  <!-- ESTRUCTURA MODULAR -->
+  <div class="section-divider"><span>03 — Arquitectura</span></div>
+  <section>
+    <div class="section-label">03 — Arquitectura del proyecto</div>
+    <h2>Organización del código</h2>
+    <p style="color:var(--muted); margin-bottom:20px">El proyecto está dividido en 4 módulos independientes. Cada uno tiene una responsabilidad clara:</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div style="margin-bottom:10px"><span class="badge badge-purple">estructuras/</span></div>
+        <h3>Bloques fundamentales</h3>
+        <p style="color:var(--muted); font-size:13px"><code>Nodo</code>, <code>ListaEnlazada</code>, <code>Usuario</code>, <code>Post</code>. Son las piezas base sobre las que se construye todo.</p>
+      </div>
+      <div class="card">
+        <div style="margin-bottom:10px"><span class="badge badge-teal">indices/</span></div>
+        <h3>Motor de búsqueda</h3>
+        <p style="color:var(--muted); font-size:13px"><code>IndiceInvertido</code>: el diccionario que mapea claves (palabras, usuarios) a listas enlazadas de resultados.</p>
+      </div>
+      <div class="card">
+        <div style="margin-bottom:10px"><span class="badge badge-amber">procesamiento/</span></div>
+        <h3>Carga y limpieza</h3>
+        <p style="color:var(--muted); font-size:13px"><code>cargador.py</code> lee el CSV y construye todo. <code>stopwords.py</code> limpia el texto de palabras irrelevantes.</p>
+      </div>
+      <div class="card">
+        <div style="margin-bottom:10px"><span class="badge badge-green">busqueda/</span></div>
+        <h3>Consultas del usuario</h3>
+        <p style="color:var(--muted); font-size:13px"><code>Buscador</code>: recibe una consulta, la procesa igual que la indexación, y recorre las listas enlazadas para devolver resultados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTA ENLAZADA -->
+  <div class="section-divider"><span>04 — Estructuras de datos</span></div>
+  <section>
+    <div class="section-label">04 — Estructuras de datos implementadas desde cero</div>
+    <h2>La lista enlazada</h2>
+    <p style="color:var(--muted); margin-bottom:20px">La lista enlazada es la estructura central del proyecto. En lugar de usar las listas de Python (<code>[]</code>), se implementó desde cero usando punteros (referencias) entre nodos. Así es como luce en memoria:</p>
+
+    <div class="ll-visual">
+      <div class="ll-node">
+        <div class="ll-node-top">Cabeza → Nodo 1</div>
+        <div class="ll-node-data"><span class="field">dato:</span><span class="val">"post_444"</span></div>
+        <div class="ll-node-data"><span class="field">siguiente:</span><span class="val">→</span></div>
+      </div>
+      <div class="ll-arrow">→</div>
+      <div class="ll-node">
+        <div class="ll-node-top">Nodo 2</div>
+        <div class="ll-node-data"><span class="field">dato:</span><span class="val">"post_455"</span></div>
+        <div class="ll-node-data"><span class="field">siguiente:</span><span class="val">→</span></div>
+      </div>
+      <div class="ll-arrow">→</div>
+      <div class="ll-node">
+        <div class="ll-node-top">Nodo 3</div>
+        <div class="ll-node-data"><span class="field">dato:</span><span class="val">"post_466"</span></div>
+        <div class="ll-node-data"><span class="field">siguiente:</span><span class="val">None</span></div>
+      </div>
+      <div class="ll-arrow">→</div>
+      <div class="ll-null">NULL</div>
+    </div>
+
+    <p style="color:var(--muted); font-size:13px; margin-bottom:20px">Cada nodo guarda solo un <strong>identificador</strong> (el ID del post o del usuario), no el objeto completo. Los objetos reales viven en los diccionarios de Python.</p>
+
+    <div class="code-block">
+<span class="kw">class</span> <span class="fn">Nodo</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>, dato):
+        <span class="nm">self</span>.dato = dato          <span class="cm"># lo que guarda el nodo (ej: "post_444")</span>
+        <span class="nm">self</span>.siguiente = <span class="kw">None</span>   <span class="cm"># puntero al siguiente nodo</span>
+
+<span class="kw">class</span> <span class="fn">ListaEnlazada</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>):
+        <span class="nm">self</span>.cabeza = <span class="kw">None</span>      <span class="cm"># primer nodo de la lista</span>
+        <span class="nm">self</span>.tamanio = <span class="nm">0</span>
+
+    <span class="kw">def</span> <span class="fn">insertar_sin_repetir</span>(<span class="nm">self</span>, dato):
+        <span class="kw">if</span> <span class="nm">self</span>.contiene(dato):   <span class="cm"># primero verifica que no exista (O(n))</span>
+            <span class="kw">return</span>
+        nuevo = <span class="fn">Nodo</span>(dato)       <span class="cm"># crea el nodo dinámicamente</span>
+        nuevo.siguiente = <span class="nm">self</span>.cabeza
+        <span class="nm">self</span>.cabeza = nuevo       <span class="cm"># inserta al inicio (O(1))</span>
+        <span class="nm">self</span>.tamanio += <span class="nm">1</span>
+    </div>
+
+    <div class="highlight">
+      <h4 style="margin-bottom:8px">¿Por qué insertar al inicio?</h4>
+      <p style="font-size:13px; color:var(--muted)">Insertar al inicio de una lista enlazada es O(1): solo se cambia un puntero. Si insertáramos al final, habría que recorrer toda la lista primero (O(n)). Como ya se recorre de todas formas para verificar duplicados, no perdemos nada y ganamos en implementación.</p>
+    </div>
+
+    <h3 style="margin-top:32px">Las clases que usan listas enlazadas</h3>
+
+    <div class="card-grid">
+      <div class="card">
+        <div style="margin-bottom:8px"><span class="badge badge-teal">Post</span></div>
+        <p style="font-size:13px; color:var(--muted)">Tiene un atributo <code>likes_simulados: ListaEnlazada</code> que guarda los IDs de usuarios que le dieron like. Un usuario no puede likear su propio post.</p>
+      </div>
+      <div class="card">
+        <div style="margin-bottom:8px"><span class="badge badge-purple">Usuario</span></div>
+        <p style="font-size:13px; color:var(--muted)">Tiene <code>contactos_simulados: ListaEnlazada</code> con los IDs de sus amigos. Un usuario no puede ser contacto de sí mismo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÍNDICE INVERTIDO -->
+  <div class="section-divider"><span>05 — Índice invertido</span></div>
+  <section>
+    <div class="section-label">05 — Índice invertido</div>
+    <h2>El corazón del sistema: IndiceInvertido</h2>
+    <p style="color:var(--muted); margin-bottom:20px">Un índice invertido es una estructura que <strong>invierte la relación natural</strong>. En vez de "post → palabras que contiene", hace "palabra → posts que la contienen". Así, buscar "anxiety" no requiere revisar los 19.881 posts: se va directo a la entrada del diccionario y se recorre solo la lista de posts relevantes.</p>
+
+    <div class="index-visual">
+      <div class="index-dict">
+        <div class="index-dict-head">indice_posts</div>
+        <div class="index-dict-row"><span class="key">"anxiety"</span><span class="ptr"></span></div>
+        <div class="index-dict-row"><span class="key">"depression"</span><span class="ptr"></span></div>
+        <div class="index-dict-row"><span class="key">"#mentalhealth"</span><span class="ptr"></span></div>
+        <div class="index-dict-row"><span class="key">"sleep"</span><span class="ptr"></span></div>
+        <div class="index-dict-row"><span class="key" style="color:var(--muted)">... 22.009 más</span></div>
+      </div>
+      <div style="padding:0 16px; display:flex; flex-direction:column; justify-content:center; gap:26px; margin-top:36px">
+        <span style="color:var(--accent); font-size:16px">→</span>
+        <span style="color:var(--accent); font-size:16px">→</span>
+        <span style="color:var(--accent); font-size:16px">→</span>
+        <span style="color:var(--accent); font-size:16px">→</span>
+      </div>
+      <div class="index-lists">
+        <div class="mini-ll">
+          <div class="mini-node">post_444</div><span class="mini-arr">→</span>
+          <div class="mini-node">post_891</div><span class="mini-arr">→</span>
+          <div class="mini-node">post_1203</div><span class="mini-arr">→</span>
+          <div class="mini-null">NULL</div>
+        </div>
+        <div class="mini-ll">
+          <div class="mini-node">post_12</div><span class="mini-arr">→</span>
+          <div class="mini-node">post_77</div><span class="mini-arr">→</span>
+          <div class="mini-null">NULL</div>
+        </div>
+        <div class="mini-ll">
+          <div class="mini-node">post_5</div><span class="mini-arr">→</span>
+          <div class="mini-node">post_102</div><span class="mini-arr">→</span>
+          <div class="mini-node">post_880</div><span class="mini-arr">→</span>
+          <div class="mini-null">NULL</div>
+        </div>
+        <div class="mini-ll">
+          <div class="mini-node">post_33</div><span class="mini-arr">→</span>
+          <div class="mini-null">NULL</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="color:var(--muted); font-size:13px; margin:16px 0 24px">El sistema construye <strong>3 instancias</strong> de <code>IndiceInvertido</code>, cada una para un propósito distinto:</p>
+
+    <div class="card">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:20px">
+        <div>
+          <span class="badge badge-amber" style="margin-bottom:8px; display:inline-block">indice_posts</span>
+          <p style="font-size:13px; color:var(--muted)">Clave: término o hashtag<br>Valor: ListaEnlazada de <code>post_id</code>s</p>
+        </div>
+        <div>
+          <span class="badge badge-purple" style="margin-bottom:8px; display:inline-block">indice_usuarios</span>
+          <p style="font-size:13px; color:var(--muted)">Clave: <code>user_id</code><br>Valor: ListaEnlazada de <code>user_id</code>s (contactos)</p>
+        </div>
+        <div>
+          <span class="badge badge-teal" style="margin-bottom:8px; display:inline-block">indice_hashtag_usuarios</span>
+          <p style="font-size:13px; color:var(--muted)">Auxiliar interno. Clave: hashtag<br>Valor: ListaEnlazada de usuarios que lo usaron</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+<span class="kw">class</span> <span class="fn">IndiceInvertido</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>):
+        <span class="nm">self</span>.indice = {}  <span class="cm"># dict Python: solo como mapa de acceso (permitido por enunciado)</span>
+
+    <span class="kw">def</span> <span class="fn">agregar</span>(<span class="nm">self</span>, clave, valor):
+        clave = <span class="fn">str</span>(clave).lower()
+        <span class="kw">if</span> clave <span class="kw">not in</span> <span class="nm">self</span>.indice:
+            <span class="nm">self</span>.indice[clave] = <span class="fn">ListaEnlazada</span>()  <span class="cm"># crea la lista si no existe</span>
+        <span class="nm">self</span>.indice[clave].insertar_sin_repetir(valor)
+    </div>
+  </section>
+
+  <!-- CARGA -->
+  <div class="section-divider"><span>06 — Proceso de carga</span></div>
+  <section>
+    <div class="section-label">06 — Carga del dataset y construcción de índices</div>
+    <h2>¿Qué pasa cuando el programa arranca?</h2>
+    <p style="color:var(--muted); margin-bottom:24px">Todo ocurre en <code>cargador.py</code>. El proceso tiene tres fases secuenciales:</p>
+
+    <h3 style="margin-bottom:16px">Fase 1: Lectura del CSV</h3>
+    <div class="steps">
+      <div class="step-item">
+        <div class="step-num-circle">1</div>
+        <div class="step-content">
+          <h4>Leer fila por fila</h4>
+          <p>Se usa <code>csv.DictReader</code> para acceder a cada campo por nombre. Si el <code>post_id</code> ya existe en el diccionario de posts, se salta la fila (control de duplicados).</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-circle">2</div>
+        <div class="step-content">
+          <h4>Crear objetos Post y Usuario</h4>
+          <p>Se instancian con los datos del CSV. Antes de convertir campos numéricos como <code>followers</code>, <code>friends</code>, <code>favourites</code> y <code>retweets</code>, se verifica que el valor sea numérico con <code>.strip().isdigit()</code>. Si no lo es, se asigna 0 para evitar errores de ejecución.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-circle">3</div>
+        <div class="step-content">
+          <h4>Procesar el texto del post</h4>
+          <p>Se extraen los términos útiles y los hashtags por separado (ver sección 07). Cada término/hashtag se indexa en <code>indice_posts</code> apuntando al <code>post_id</code> actual.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-circle">4</div>
+        <div class="step-content">
+          <h4>Registrar usuarios por hashtag</h4>
+          <p>Para cada hashtag del post, se registra también el <code>user_id</code> en <code>indice_hashtag_usuarios</code>. Este índice auxiliar servirá para generar contactos y likes sin recorrer el CSV dos veces.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px; margin-bottom:16px">Fase 2: Generación de contactos simulados</h3>
+    <div class="highlight">
+      <p style="font-size:13px; color:var(--muted)">Una vez leído todo el CSV, se recorre <code>indice_hashtag_usuarios</code>. Para cada hashtag, se comparan todos los usuarios que lo usaron entre sí. Si el usuario A y el usuario B usaron el mismo hashtag, A se agrega como contacto de B y viceversa. Este doble bucle es O(k²) donde k es el número de usuarios por hashtag, pero como el dataset solo tiene 72 usuarios, es manejable.</p>
+    </div>
+
+    <h3 style="margin-top:24px; margin-bottom:16px">Fase 3: Generación de likes simulados</h3>
+    <div class="highlight">
+      <p style="font-size:13px; color:var(--muted)">Se recorre cada post. Para cada hashtag que aparece en su texto, se busca en <code>indice_hashtag_usuarios</code> qué usuarios usaron ese hashtag. Cada uno de esos usuarios "da like" al post, excepto el autor del mismo.</p>
+    </div>
+  </section>
+
+  <!-- STOPWORDS -->
+  <div class="section-divider"><span>07 — Procesamiento de texto</span></div>
+  <section>
+    <div class="section-label">07 — Procesamiento de texto y filtrado</div>
+    <h2>¿Cómo se limpia el texto de un post?</h2>
+    <p style="color:var(--muted); margin-bottom:20px">Antes de indexar las palabras de un post, el texto pasa por un pipeline de 6 pasos. <strong>El mismo pipeline se aplica cuando el usuario hace una búsqueda</strong>, garantizando consistencia entre lo que se indexó y lo que se busca.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <span class="step-num">paso 1</span>
+        <span class="step-label">Minúsculas</span>
+        <span class="step-desc">"Anxiety" → "anxiety"</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <span class="step-num">paso 2</span>
+        <span class="step-label">Eliminar URLs</span>
+        <span class="step-desc">http://... eliminado</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <span class="step-num">paso 3</span>
+        <span class="step-label">Eliminar @menciones</span>
+        <span class="step-desc">@usuario eliminado</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <span class="step-num">paso 4</span>
+        <span class="step-label">Eliminar no-alfa</span>
+        <span class="step-desc">puntuación, números</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <span class="step-num">paso 5</span>
+        <span class="step-label">Filtrar stopwords</span>
+        <span class="step-desc">the, and, in, a...</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <span class="step-num">paso 6</span>
+        <span class="step-label">Largo &gt; 2 letras</span>
+        <span class="step-desc">palabras muy cortas</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:rgba(78,205,196,0.4); background:rgba(78,205,196,0.06)">
+        <span class="step-num" style="color:var(--accent2)">resultado</span>
+        <span class="step-label">ListaEnlazada</span>
+        <span class="step-desc">de términos válidos</span>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px">
+      <div class="card">
+        <h3 style="margin-bottom:8px">Términos del texto</h3>
+        <p style="font-size:13px; color:var(--muted)">Cada palabra que supera todos los filtros se inserta en una <code>ListaEnlazada</code> propia. Esta lista se recorre luego para indexar cada término en <code>indice_posts</code>.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">Hashtags (separados)</h3>
+        <p style="font-size:13px; color:var(--muted)">Los hashtags se extraen aparte con regex (<code>#\w+</code>) antes de limpiar el texto. Se indexan <strong>con el símbolo #</strong> para distinguirlos de palabras normales. Ej: <code>"#anxiety"</code> ≠ <code>"anxiety"</code>.</p>
+      </div>
+    </div>
+
+    <div class="highlight amber" style="margin-top:16px">
+      <h4 style="margin-bottom:6px">Las stopwords usan un set, no una lista enlazada</h4>
+      <p style="font-size:13px; color:var(--muted)">El archivo <code>stopwords.txt</code> se carga en un <code>set</code> de Python. Esto es correcto y deliberado: las stopwords son una <strong>herramienta auxiliar de filtrado</strong>, no parte de la red social. La consulta <code>"the" in stopwords</code> es O(1) en un set. Si se usara una lista enlazada, cada verificación sería O(n). El enunciado solo exige listas enlazadas para las estructuras de la red.</p>
+    </div>
+  </section>
+
+  <!-- BÚSQUEDA -->
+  <div class="section-divider"><span>08 — Búsqueda</span></div>
+  <section>
+    <div class="section-label">08 — Motor de búsqueda</div>
+    <h2>¿Cómo funciona una búsqueda?</h2>
+
+    <h3 style="margin-bottom:12px">Búsqueda por término(s)</h3>
+    <p style="color:var(--muted); margin-bottom:16px">El usuario escribe una consulta como "anxiety sleep". El sistema la procesa con el mismo pipeline de la indexación. Si hay más de un término, <strong>intersecta</strong> las listas de posteo nodo por nodo: solo devuelve los posts que contienen <em>todos</em> los términos.</p>
+
+    <div class="code-block">
+<span class="cm"># Ejemplo: buscar "anxiety sleep"</span>
+<span class="cm"># indice_posts["anxiety"] → [post_444, post_891, post_1203]</span>
+<span class="cm"># indice_posts["sleep"]   → [post_891, post_5022, post_733]</span>
+<span class="cm"># intersección            → [post_891]  ← solo los que tienen ambas palabras</span>
+
+<span class="kw">def</span> <span class="fn">intersectar_listas</span>(lista_a, lista_b):
+    resultado = <span class="fn">ListaEnlazada</span>()
+    actual = lista_a.cabeza
+    <span class="kw">while</span> actual <span class="kw">is not None</span>:
+        <span class="kw">if</span> lista_b.contiene(actual.dato):   <span class="cm"># recorre lista_b nodo por nodo</span>
+            resultado.insertar_sin_repetir(actual.dato)
+        actual = actual.siguiente
+    <span class="kw">return</span> resultado
+    </div>
+
+    <div class="highlight red" style="margin-top:16px">
+      <h4 style="margin-bottom:6px">Complejidad de la intersección: O(n × m)</h4>
+      <p style="font-size:13px; color:var(--muted)">Para cada elemento de lista_a (n elementos), se recorre toda lista_b (m elementos) con <code>contiene()</code>. Es la limitación inherente de las listas enlazadas sin estructuras auxiliares. El enunciado lo acepta explícitamente porque no se permiten estructuras avanzadas como hash sets.</p>
+    </div>
+
+    <h3 style="margin-top:28px; margin-bottom:12px">Búsqueda de contactos</h3>
+    <p style="color:var(--muted); margin-bottom:16px">El usuario ingresa un <code>user_id</code>. El sistema va directo al diccionario de <code>indice_usuarios</code> (O(1)) y recorre la lista enlazada de contactos de ese usuario (O(c) donde c = cantidad de contactos).</p>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="stat-card">
+        <span class="stat-number" style="color:var(--accent3)">O(1)</span>
+        <span class="stat-label">acceso al diccionario por clave</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" style="color:var(--accent3)">O(n)</span>
+        <span class="stat-label">inserción sin duplicados</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" style="color:var(--accent3)">O(n×m)</span>
+        <span class="stat-label">intersección de listas</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" style="color:var(--accent3)">O(c)</span>
+        <span class="stat-label">búsqueda de contactos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENÚ -->
+  <div class="section-divider"><span>09 — Interfaz</span></div>
+  <section>
+    <div class="section-label">09 — Menú del programa</div>
+    <h2>¿Cómo se usa el sistema?</h2>
+    <p style="color:var(--muted); margin-bottom:20px">Desde <code>main.py</code> se ejecuta el programa. El menú tiene 6 opciones:</p>
+
+    <div class="code-block">
+<span class="nm">============================================================</span>
+   SISTEMA DE GESTIÓN DE RED SOCIAL - ÍNDICE INVERTIDO
+<span class="nm">============================================================</span>
+
+  <span class="nm">1.</span> Buscar publicaciones por <span class="st">término(s)</span>          <span class="cm">→ ej: "anxiety sleep"</span>
+  <span class="nm">2.</span> Buscar publicaciones por <span class="st">hashtag</span>             <span class="cm">→ ej: "#mentalhealth"</span>
+  <span class="nm">3.</span> Buscar <span class="st">contactos simulados</span> de un usuario     <span class="cm">→ ej: "1013187241"</span>
+  <span class="nm">4.</span> Listar <span class="st">usuarios disponibles</span>                  <span class="cm">→ muestra los primeros 20</span>
+  <span class="nm">5.</span> Mostrar <span class="st">lista enlazada</span> del índice invertido   <span class="cm">→ visualiza la estructura</span>
+  <span class="nm">6.</span> Salir
+    </div>
+
+    <div class="highlight">
+      <h4 style="margin-bottom:8px">Opción 5: perfecta para la defensa</h4>
+      <p style="font-size:13px; color:var(--muted)">La opción 5 muestra la lista enlazada completa de un término en formato <code>dato → dato → NULL</code>. Es ideal para demostrar visualmente ante el profesor que las listas enlazadas están realmente construidas y funcionando.</p>
+    </div>
+  </section>
+
+  <!-- RÚBRICA -->
+  <div class="section-divider"><span>10 — Evaluación</span></div>
+  <section>
+    <div class="section-label">10 — Cumplimiento de la pauta</div>
+    <h2>Tabla de evaluación</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Criterio</th>
+          <th>Puntaje</th>
+          <th>Estado</th>
+          <th>Evidencia en el código</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Correctitud y funcionamiento</strong>: carga, stopwords, índice invertido</td>
+          <td class="pts">45 pts</td>
+          <td class="check">✓ Completo</td>
+          <td style="font-size:12px; color:var(--muted)"><code>cargador.py</code>: carga sin duplicados, construye los 3 índices. <code>stopwords.py</code>: pipeline de limpieza aplicado en indexación Y consulta.</td>
+        </tr>
+        <tr>
+          <td><strong>Estructuras de datos</strong>: listas enlazadas propias</td>
+          <td class="pts">20 pts</td>
+          <td class="check">✓ Completo</td>
+          <td style="font-size:12px; color:var(--muted)"><code>lista_enlazada.py</code>: <code>Nodo</code> y <code>ListaEnlazada</code> desde cero. Sin listas <code>[]</code> para posteo, contactos ni likes.</td>
+        </tr>
+        <tr>
+          <td><strong>Calidad del código</strong>: modularización, comentarios, nombres</td>
+          <td class="pts">15 pts</td>
+          <td class="check">✓ Completo</td>
+          <td style="font-size:12px; color:var(--muted)">4 módulos bien separados. Todos los métodos tienen comentario explicativo. Nombres descriptivos como <code>insertar_sin_repetir</code>, <code>cargar_stopwords</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Documentación y defensa</strong>: README.md y presentación</td>
+          <td class="pts">20 pts</td>
+          <td class="warn">⚠ README ✓ · PPT en proceso</td>
+          <td style="font-size:12px; color:var(--muted)">README completo con descripción, complejidad, organización e instrucciones. Presentación en proceso de finalización.</td>
+        </tr>
+        <tr>
+          <td colspan="2" style="text-align:right; font-weight:700; font-size:15px">Total</td>
+          <td colspan="2"><span class="pts" style="font-size:22px">100 pts</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <div class="section-divider"><span>11 — Defensa</span></div>
+  <section>
+    <div class="section-label">11 — Posibles preguntas del profesor</div>
+    <h2>Preguntas frecuentes y sus respuestas</h2>
+
+    <div class="card" style="margin-bottom:12px">
+      <h3 style="color:var(--accent3)">¿Por qué usan un diccionario de Python si la pauta dice listas enlazadas?</h3>
+      <p style="font-size:13px; color:var(--muted); margin-top:8px">El enunciado lo permite explícitamente: <em>"puede utilizar el equivalente a un mapa o diccionario"</em>. El diccionario actúa solo como mapa de acceso por clave (O(1)). Los <strong>valores</strong> de ese diccionario son siempre <code>ListaEnlazada</code> implementadas por nosotros. Ninguna lista de posteo, contacto o like usa una lista de Python.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h3 style="color:var(--accent3)">¿Por qué las stopwords están en un set y no en una lista enlazada?</h3>
+      <p style="font-size:13px; color:var(--muted); margin-top:8px">Las stopwords son una herramienta auxiliar de filtrado de texto, no una estructura de la red social. El enunciado pide listas enlazadas para los índices y contactos, no para todo. Usar un set da O(1) de verificación, mientras que una lista enlazada daría O(n) por cada palabra de cada tweet, lo que multiplicaría el tiempo de carga innecesariamente.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h3 style="color:var(--accent3)">¿Los contactos y likes son datos reales?</h3>
+      <p style="font-size:13px; color:var(--muted); margin-top:8px">No. El dataset no incluye listas de amigos ni registros de likes. Se <strong>simulan</strong> usando hashtags compartidos: dos usuarios son contactos si usaron el mismo hashtag; un usuario da like a un post si comparte al menos un hashtag con ese post. El README lo documenta claramente.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h3 style="color:var(--accent3)">¿Qué pasa si buscan "the" o "and"?</h3>
+      <p style="font-size:13px; color:var(--muted); margin-top:8px">El sistema muestra "Consulta vacía o solo contiene stopwords." porque el mismo pipeline de limpieza que se usa al indexar también se aplica a la consulta. "the" y "and" se eliminan antes de buscar, igual que se eliminaron al indexar los posts.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--accent3)">¿Cómo evitan los duplicados?</h3>
+      <p style="font-size:13px; color:var(--muted); margin-top:8px">En dos niveles: (1) al cargar el CSV, se verifica si el <code>post_id</code> ya está en el diccionario antes de crear el objeto; si existe, se salta la fila. (2) al insertar en cualquier <code>ListaEnlazada</code>, el método <code>insertar_sin_repetir</code> llama a <code>contiene()</code> primero y no inserta si el dato ya existe.</p>
+    </div>
+  </section>
+
+  <!-- INSTRUCCIONES -->
+  <div class="section-divider"><span>12 — Ejecución</span></div>
+  <section>
+    <div class="section-label">12 — Cómo ejecutar el programa</div>
+    <h2>Instrucciones de ejecución del programa</h2>
+
+    <div class="code-block">
+<span class="cm"># Requisitos: Python 3.8+. Sin librerías externas.</span>
+
+<span class="cm"># Navegar a la carpeta del proyecto</span>
+cd proyectoestructuras/proyecto/
+
+<span class="cm"># Ejecutar</span>
+python main.py
+
+<span class="cm"># o bien</span>
+python3 main.py
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Al arrancar verás:</h3>
+      <div class="code-block" style="margin-top:12px">
+Cargando dataset...
+Generando contactos simulados...
+Generando likes simulados...
+Dataset cargado:
+  Posts:              <span class="nm">19881</span>
+  Usuarios:           <span class="nm">72</span>
+  Términos indexados: <span class="nm">22013</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  Sistema de Gestión de Red Social · Índice Invertido · Estructuras de Datos 2026 · David Bombal · Nicolás Rubio · Rafaella Díaz Miranda
+</div>
+
+</body>
+</html>
